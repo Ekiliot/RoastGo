@@ -45,26 +45,26 @@ export function RoastAndGoMenu() {
       <header className="sticky top-0 z-40 border-b border-[#E6DFD3] bg-[#F5F2EB]/92 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
           {/* Brand Logo */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2">
             <motion.span
               whileHover={{ rotate: -4, scale: 1.05 }}
               transition={{ type: "spring", stiffness: 380, damping: 22 }}
-              className="inline-flex shadow-sm"
+              className="inline-flex shrink-0 shadow-sm"
             >
-              <RoastLogo className="h-9 w-9 sm:h-10 sm:w-10" />
+              <RoastLogo className="h-8 w-8 sm:h-10 sm:w-10" />
             </motion.span>
             <div className="leading-none">
-              <span className="block text-[15px] font-extrabold tracking-[0.06em] text-[#231F1E] sm:text-[17px]">
+              <span className="block whitespace-nowrap text-[14px] font-extrabold tracking-[0.05em] text-[#231F1E] sm:text-[17px]">
                 ROAST &amp; GO
               </span>
-              <span className="mt-0.5 hidden font-mono text-[10px] uppercase tracking-[0.12em] text-[#6F6761] sm:block">
+              <span className="mt-0.5 hidden whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] text-[#6F6761] sm:block">
                 Specialty Coffee Bar
               </span>
             </div>
           </div>
 
           {/* Right controls: RU|RO + Наши точки */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <div
               role="group"
               aria-label="Language switcher"
@@ -78,7 +78,7 @@ export function RoastAndGoMenu() {
                     type="button"
                     whileTap={{ scale: 0.94 }}
                     onClick={() => setLang(code)}
-                    className={`relative z-10 min-h-[38px] min-w-[40px] cursor-pointer rounded-lg px-2.5 font-mono text-[12px] font-semibold uppercase transition-colors ${
+                    className={`relative z-10 min-h-[36px] min-w-[34px] cursor-pointer rounded-lg px-2 font-mono text-[11.5px] font-semibold uppercase transition-colors sm:min-h-[38px] sm:min-w-[40px] sm:px-2.5 sm:text-[12px] ${
                       active
                         ? "text-[#F5F2EB]"
                         : "text-[#6F6761] hover:text-[#231F1E]"
@@ -106,7 +106,7 @@ export function RoastAndGoMenu() {
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => setLocationsOpen(true)}
-              className="inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-xl bg-[#231F1E] px-3.5 text-[12.5px] font-semibold text-[#F5F2EB] transition-colors hover:bg-[#3A3432] sm:px-4 sm:text-[13px]"
+              className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#231F1E] px-3 text-[12px] font-semibold text-[#F5F2EB] transition-colors hover:bg-[#3A3432] sm:min-h-[42px] sm:px-4 sm:text-[13px]"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C86D3B]" />
               <span>{copy.locationsBtn}</span>
@@ -174,34 +174,34 @@ export function RoastAndGoMenu() {
           </div>
 
           {/* Plant-based milk filter toggle */}
-          <div className="flex items-center justify-between gap-3 lg:shrink-0">
+          <div className="flex items-center justify-between gap-2 lg:shrink-0">
             <motion.button
               type="button"
               role="switch"
               aria-checked={plantMilkOnly}
               whileTap={{ scale: 0.97 }}
               onClick={() => setPlantMilkOnly((prev) => !prev)}
-              className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 text-[13px] font-semibold transition-colors ${
+              className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl border px-3 text-[12px] font-semibold transition-colors sm:min-h-[42px] sm:gap-2.5 sm:px-3.5 sm:text-[13px] ${
                 plantMilkOnly
                   ? "border-[#C86D3B] bg-[#C86D3B]/12 text-[#231F1E]"
                   : "border-[#E6DFD3] bg-white text-[#6F6761] hover:border-[#231F1E]/30 hover:text-[#231F1E]"
               }`}
             >
               <Leaf
-                className={`h-4 w-4 transition-colors ${
+                className={`h-3.5 w-3.5 shrink-0 transition-colors sm:h-4 sm:w-4 ${
                   plantMilkOnly ? "text-[#C86D3B]" : "text-[#6F6761]"
                 }`}
               />
-              <span>{copy.plantToggle}</span>
+              <span className="whitespace-nowrap">{copy.plantShort}</span>
               <span
-                className={`font-mono text-[11.5px] font-semibold transition-colors ${
+                className={`whitespace-nowrap font-mono text-[11px] font-semibold transition-colors sm:text-[11.5px] ${
                   plantMilkOnly ? "text-[#C86D3B]" : "text-[#6F6761]/80"
                 }`}
               >
                 +15 MDL
               </span>
               <span
-                className={`relative inline-flex h-5 w-9 items-center rounded-full p-0.5 transition-colors ${
+                className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors ${
                   plantMilkOnly ? "bg-[#C86D3B]" : "bg-[#E6DFD3]"
                 }`}
               >
@@ -215,7 +215,7 @@ export function RoastAndGoMenu() {
               </span>
             </motion.button>
 
-            <span className="font-mono text-[12px] text-[#6F6761] lg:hidden">
+            <span className="shrink-0 whitespace-nowrap font-mono text-[11.5px] text-[#6F6761] lg:hidden">
               {filteredItems.length} {copy.itemsCount}
             </span>
           </div>
