@@ -21,6 +21,7 @@ import { DrinkCard } from "./DrinkCard";
 import { AddonsSection } from "./AddonsSection";
 import { LocationsModal } from "./LocationsModal";
 import { ReviewModal } from "./ReviewModal";
+import { SwapBlock, SwapText } from "./Swap";
 
 export function RoastAndGoMenu() {
   const [lang, setLang] = useState<Language>("ru");
@@ -109,7 +110,7 @@ export function RoastAndGoMenu() {
               className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#231F1E] px-3 text-[12px] font-semibold text-[#F5F2EB] transition-colors hover:bg-[#3A3432] sm:min-h-[42px] sm:px-4 sm:text-[13px]"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C86D3B]" />
-              <span>{copy.locationsBtn}</span>
+              <SwapText swapKey={`loc-${lang}`}>{copy.locationsBtn}</SwapText>
             </motion.button>
           </div>
         </div>
@@ -118,17 +119,19 @@ export function RoastAndGoMenu() {
       {/* Compact Craft Hero */}
       <section className="mx-auto max-w-6xl px-4 pt-6 pb-4 sm:px-6 lg:pt-8 lg:pb-6">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-          <div>
+          <SwapBlock swapKey={`hero-l-${lang}`}>
             <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#C86D3B]">
               {copy.heroEyebrow}
             </p>
             <h1 className="mt-1.5 max-w-xl text-[28px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#231F1E] sm:text-[36px] lg:text-[42px]">
               {copy.heroTitle}
             </h1>
-          </div>
-          <p className="max-w-md text-[13.5px] leading-relaxed text-[#6F6761] lg:text-right lg:text-[14px]">
-            {copy.heroSubtitle}
-          </p>
+          </SwapBlock>
+          <SwapBlock swapKey={`hero-r-${lang}`} className="max-w-md lg:text-right">
+            <p className="text-[13.5px] leading-relaxed text-[#6F6761] lg:text-[14px]">
+              {copy.heroSubtitle}
+            </p>
+          </SwapBlock>
         </div>
       </section>
 
@@ -167,7 +170,9 @@ export function RoastAndGoMenu() {
                       className="absolute inset-0 -z-10 rounded-xl bg-[#231F1E]"
                     />
                   )}
-                  {cat.label[lang]}
+                  <SwapText swapKey={`${cat.key}-${lang}`}>
+                    {cat.label[lang]}
+                  </SwapText>
                 </motion.button>
               );
             })}
@@ -192,7 +197,7 @@ export function RoastAndGoMenu() {
                   plantMilkOnly ? "text-[#C86D3B]" : "text-[#6F6761]"
                 }`}
               />
-              <span className="whitespace-nowrap">{copy.plantShort}</span>
+              <SwapText swapKey={`plant-${lang}`}>{copy.plantShort}</SwapText>
               <span
                 className={`whitespace-nowrap font-mono text-[11px] font-semibold transition-colors sm:text-[11.5px] ${
                   plantMilkOnly ? "text-[#C86D3B]" : "text-[#6F6761]/80"
@@ -291,9 +296,9 @@ export function RoastAndGoMenu() {
               </p>
               <div className="mt-1 flex items-center gap-2 font-mono text-[12.5px] text-[#6F6761]">
                 <Clock className="h-3.5 w-3.5 text-[#C86D3B]" />
-                <span>
+                <SwapText swapKey={`hrs-${lang}`}>
                   {copy.footerHoursLabel}: {copy.footerHours}
-                </span>
+                </SwapText>
               </div>
               <p className="mt-0.5 text-[12px] text-[#6F6761]/80">
                 {copy.footerNote}
@@ -333,7 +338,7 @@ export function RoastAndGoMenu() {
               className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-[#231F1E] px-4 text-[13px] font-semibold text-[#F5F2EB] transition-colors hover:bg-[#3A3432]"
             >
               <MessageSquarePlus className="h-4 w-4 text-[#C86D3B]" />
-              <span>{copy.footerReview}</span>
+              <SwapText swapKey={`rev-${lang}`}>{copy.footerReview}</SwapText>
             </motion.button>
           </div>
         </div>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Plus, RotateCcw, Sparkles } from "lucide-react";
 import { ADDONS, Language, UI_COPY } from "@/data/menu";
+import { SwapBlock } from "./Swap";
 
 interface AddonsSectionProps {
   lang: Language;
@@ -35,15 +36,17 @@ export function AddonsSection({ lang }: AddonsSectionProps) {
             <Sparkles className="h-3.5 w-3.5" />
             <span>Extras</span>
           </div>
-          <h2
-            id="addons-heading"
-            className="mt-1 text-[20px] font-extrabold tracking-[-0.02em] text-[#231F1E]"
-          >
-            {copy.addonsTitle}
-          </h2>
-          <p className="mt-0.5 text-[12.5px] text-[#6F6761]">
-            {copy.addonsSubtitle}
-          </p>
+          <SwapBlock swapKey={`addons-h-${lang}`}>
+            <h2
+              id="addons-heading"
+              className="mt-1 text-[20px] font-extrabold tracking-[-0.02em] text-[#231F1E]"
+            >
+              {copy.addonsTitle}
+            </h2>
+            <p className="mt-0.5 text-[12.5px] text-[#6F6761]">
+              {copy.addonsSubtitle}
+            </p>
+          </SwapBlock>
         </div>
       </div>
 
@@ -76,7 +79,7 @@ export function AddonsSection({ lang }: AddonsSectionProps) {
                     <Plus className="h-3.5 w-3.5" />
                   )}
                 </span>
-                <div className="min-w-0">
+                <SwapBlock swapKey={`${addon.id}-${lang}`} className="min-w-0 flex-1">
                   <p className="truncate text-[13.5px] font-semibold leading-snug">
                     {addon.name[lang]}
                   </p>
@@ -87,7 +90,7 @@ export function AddonsSection({ lang }: AddonsSectionProps) {
                   >
                     {addon.detail[lang]}
                   </p>
-                </div>
+                </SwapBlock>
               </div>
 
               <span

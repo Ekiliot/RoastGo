@@ -5,6 +5,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Leaf } from "lucide-react";
 import { BadgeType, Language, MenuItem, UI_COPY } from "@/data/menu";
+import { SwapBlock, SwapText } from "./Swap";
 
 interface DrinkCardProps {
   item: MenuItem;
@@ -66,7 +67,9 @@ export function DrinkCard({
                 key={badge}
                 className={`rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-[0.02em] shadow-sm backdrop-blur-sm ${badgeStyles[badge]}`}
               >
-                {copy.badges[badge]}
+                <SwapText swapKey={`${badge}-${lang}`}>
+                  {copy.badges[badge]}
+                </SwapText>
               </span>
             ))}
           </div>
@@ -88,9 +91,11 @@ export function DrinkCard({
       <div className="flex flex-1 flex-col justify-between p-4">
         <div>
           <div className="flex items-start justify-between gap-2">
-            <h3 className="text-[16px] font-bold leading-snug tracking-[-0.01em] text-[#231F1E]">
-              {item.name[lang]}
-            </h3>
+            <SwapBlock swapKey={`${item.id}-name-${lang}`} className="min-w-0 flex-1">
+              <h3 className="text-[16px] font-bold leading-snug tracking-[-0.01em] text-[#231F1E]">
+                {item.name[lang]}
+              </h3>
+            </SwapBlock>
 
             {/* Monospace Kcal */}
             <AnimatePresence mode="wait">
@@ -108,9 +113,11 @@ export function DrinkCard({
           </div>
 
           {/* 1-line flavor note */}
-          <p className="mt-1 truncate text-[13px] text-[#6F6761]">
-            {item.note[lang]}
-          </p>
+          <SwapBlock swapKey={`${item.id}-note-${lang}`} className="mt-1">
+            <p className="truncate text-[13px] text-[#6F6761]">
+              {item.note[lang]}
+            </p>
+          </SwapBlock>
         </div>
 
         {/* Bottom row: volume switcher + dynamic MDL price */}
